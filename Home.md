@@ -70,11 +70,13 @@ kernel 本身就是個 multithread concurrent 的系統。在沒有適當保護�
 
 * 基本上就是在有需要阻止最佳化的地方透過轉換型別來增加 volatile 修飾。如下例
 
-* static int rcu_gp_in_progress(struct rcu_state *rsp)
-* {
-* return (ACCESS_ONCE(rsp->completed) !=
-* ACCESS_ONCE(rsp->gpnum));
-* }
+~~~
+static int rcu_gp_in_progress(struct rcu_state *rsp)
+{
+  return (ACCESS_ONCE(rsp->completed) !=
+  ACCESS_ONCE(rsp->gpnum));
+}
+~~~
 
 * 表示我們希望讀取 `rsp->gpnum` 與 讀取 `rsp->completed` 的動作不要被最佳化。
 
