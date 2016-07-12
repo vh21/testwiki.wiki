@@ -49,6 +49,7 @@ kernel 本身就是個 multithread concurrent 的系統。在沒有適當保護�
 
 預期最後被執行的結果有可能是下列其中一種
 
+~~~
 * STORE A=3,      STORE B=4,      y=LOAD A->3,      x=LOAD B->4
 * STORE A=3,      STORE B=4,      x=LOAD B->4,      y=LOAD A->3
 * STORE A=3,      y=LOAD A->3,    STORE B=4,        x=LOAD B->4
@@ -57,6 +58,7 @@ kernel 本身就是個 multithread concurrent 的系統。在沒有適當保護�
 * STORE A=3,      x=LOAD B->2,    y=LOAD A->3,      STORE B=4
 * STORE B=4,      STORE A=3,      y=LOAD A->3,      x=LOAD B->4
 * STORE B=4, ...
+~~~
 
 我們在某些 CPU/CPU 或是 CPU/IO 之間需要溝通的地方[2]，需要確保 Compiler 與 CPU 能維持與程式一致的存取順序，memory barrier 提供這樣的功能。
 
