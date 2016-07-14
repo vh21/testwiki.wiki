@@ -6,7 +6,7 @@ kernel 本身就是個 multithread concurrent 的系統。在沒有適當保護�
 
 1. atomic operation API
     1. atomic counter
-    2. atomic bitmask
+    1. atomic bitmask
 2. busy-waiting lock：CPU loop 等待直到取得 lock。critical section 中不允許睡眠。通常用來在 SMP 下保護資料數據結構。有以下幾種，
     a. spinlock
     b. reader/writer spinlock
