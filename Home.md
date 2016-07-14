@@ -8,18 +8,18 @@ kernel 本身就是個 multithread concurrent 的系統。在沒有適當保護�
     1. atomic counter
     2. atomic bitmask
 2. busy-waiting lock：CPU loop 等待直到取得 lock。critical section 中不允許睡眠。通常用來在 SMP 下保護資料數據結構。有以下幾種，
-    1. spinlock
-    2. reader/writer spinlock
-    3. seqlock
+    a. spinlock
+    b. reader/writer spinlock
+    c. seqlock
 3. lock-free synchronization： 透過區分 reader 與 writer 的角色以及deferred destruction 來減少 lock 的使用。
-    1. rcu
-    2. kfifo
-    3. percpu data
+    a. rcu
+    b. kfifo
+    c. percpu data
 4. blocking synchronization：如果沒有拿到 lock 會進入睡眠。通常用來保護較大的 critical section 與 存取 IO 相關的機制。可分為以下幾種，
-    1. semaphore
-    2. reader/writer semaphore
-    3. mutex
-    4. completion
+    a. semaphore
+    b. reader/writer semaphore
+    c. mutex
+    d. completion
 
 實現這些機制需要一些來自 CPU 提供的硬體支援 — memory barrier 與 atomic instruction。以下將由此開始介紹。
 
